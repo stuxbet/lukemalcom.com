@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  A one-screen landing page. Edit the name, the one-line intro and the link below.
+  The artwork is drawn in the browser by art.js (next to this file); there are no image files.
+-->
+<title>Luke Malcom</title>
+<meta name="description" content="Personal site of Luke Malcom.">
+<meta name="theme-color" content="#E3522C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E3522C'/%3E%3Cpath d='M0 19c6-4 10 3 16 0s10-4 16-1v14H0z' fill='%23F4A4AA'/%3E%3Cpath d='M0 24c6-3 10 3 16 0s10-3 16-1v9H0z' fill='%232B1029'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --persimmon: #E3522C;
+    --plum: #2B1029;
+    --bone: #FAECDA;
+    --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--plum);
+    color: var(--bone);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  .page {
+    position: relative;
+    isolation: isolate;
+    min-height: max(100svh, 34rem);
+    background: linear-gradient(var(--persimmon) 0 66%, var(--plum) 66%);
+    overflow: hidden;
+  }
+  canvas { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+  canvas.ready { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { canvas { transition: none; } }
+
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.4rem var(--gutter); font-size: .92rem; }
+  .top b { font-weight: 500; }
+  .top nav { display: flex; gap: 1.5rem; }
+
+  main { padding: clamp(2rem, 9vh, 6rem) var(--gutter) 0; text-align: center; }
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(3.6rem, 11vw, 8.5rem);
+    line-height: .92;
+    letter-spacing: -0.035em;
+  }
+  main p { margin: 1.1rem 0 0; font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <canvas aria-hidden="true"></canvas>
+
+  <header class="top">
+    <b>Luke Malcom</b>
+    <nav>
+      <a href="https://github.com/stuxbet">GitHub</a>
+      <a href="https://malcomtimes.com/">Blog</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Luke Malcom</h1>
+    <p>More here soon.</p>
+  </main>
+</div>
+
+<script src="art.js"></script>
+<script>
+/* Paint the artwork once the page is showing, and again if the window changes shape. */
+(function () {
+  var canvas = document.querySelector("canvas"), timer;
+  function draw() {
+    if (typeof renderArt !== "function") return;
+    var rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var scale = Math.min(1, Math.sqrt(480000 / (rect.width * rect.height)));
+    var w = Math.max(1, Math.round(rect.width * scale)), h = Math.max(1, Math.round(rect.height * scale));
+    if (canvas.width === w && canvas.height === h && canvas.className) return;
+    canvas.width = w; canvas.height = h;
+    canvas.getContext("2d").putImageData(new ImageData(renderArt(w, h), w, h), 0, 0);
+    canvas.className = "ready";
+  }
+  requestAnimationFrame(function () { setTimeout(draw, 0); });
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 200); });
+})();
+</script>
+</body>
+</html>
