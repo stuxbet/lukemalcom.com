@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
   A one-screen landing page. Edit the name, the one-line intro and the link below.
-  The artwork is drawn in the browser by art.js (next to this file); there are no image files.
+  The background picture is img/bg-2000.webp (img/bg-1200.webp on small screens).
 -->
 <title>Luke Malcom</title>
 <meta name="description" content="Personal site of Luke Malcom.">
-<meta name="theme-color" content="#E3522C">
+<meta name="theme-color" content="#1F5BB0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E3522C'/%3E%3Cpath d='M0 19c6-4 10 3 16 0s10-4 16-1v14H0z' fill='%23F4A4AA'/%3E%3Cpath d='M0 24c6-3 10 3 16 0s10-3 16-1v9H0z' fill='%232B1029'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,12 +46,16 @@
     position: relative;
     isolation: isolate;
     min-height: max(100svh, 34rem);
-    background: linear-gradient(var(--persimmon) 0 66%, var(--plum) 66%);
+    --scrim: linear-gradient(rgba(10, 30, 70, .25), transparent 45%);
+    background-color: #1F5BB0;
+    background-repeat: no-repeat;
+    background-image: var(--scrim), url("img/bg-2000.webp");
+    background-position: center, center 40%;
+    background-size: cover, cover;
+    text-shadow: 0 1px 12px rgba(10, 30, 70, .35);
     overflow: hidden;
   }
-  canvas { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
-  canvas.ready { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { canvas { transition: none; } }
+  @media (max-width: 700px) { .page { background-image: var(--scrim), url("img/bg-1200.webp"); } }
 
   .top { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.4rem var(--gutter); font-size: .92rem; }
   .top b { font-weight: 500; }
@@ -71,8 +75,6 @@
 </head>
 <body>
 <div class="page">
-  <canvas aria-hidden="true"></canvas>
-
   <header class="top">
     <b>Luke Malcom</b>
     <nav>
@@ -87,25 +89,5 @@
   </main>
 </div>
 
-<script src="art.js"></script>
-<script>
-/* Paint the artwork once the page is showing, and again if the window changes shape. */
-(function () {
-  var canvas = document.querySelector("canvas"), timer;
-  function draw() {
-    if (typeof renderArt !== "function") return;
-    var rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    var scale = Math.min(1, Math.sqrt(480000 / (rect.width * rect.height)));
-    var w = Math.max(1, Math.round(rect.width * scale)), h = Math.max(1, Math.round(rect.height * scale));
-    if (canvas.width === w && canvas.height === h && canvas.className) return;
-    canvas.width = w; canvas.height = h;
-    canvas.getContext("2d").putImageData(new ImageData(renderArt(w, h), w, h), 0, 0);
-    canvas.className = "ready";
-  }
-  requestAnimationFrame(function () { setTimeout(draw, 0); });
-  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 200); });
-})();
-</script>
 </body>
 </html>
